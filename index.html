@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogo de Camisas - Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=template">
+
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header>
+  <div class="logo-area">
+    <span class="logo-nome">Catalogo de Camisas</span>
+  </div>
+  <nav>
+    <a href="#produtos">Camisas</a>
+    <a href="#copos">Acessorios</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button class="menu-mobile-toggle" type="button" aria-label="Abrir menu" aria-controls="menuMobile" aria-expanded="false" onclick="toggleMenuMobile()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<div class="menu-mobile-overlay" onclick="fecharMenuMobile()"></div>
+<aside class="menu-mobile-painel" id="menuMobile" aria-hidden="true">
+  <div class="menu-mobile-topo">
+    <div class="menu-mobile-brand">Catalogo de Camisas</div>
+    <button class="menu-mobile-fechar" type="button" aria-label="Fechar menu" onclick="fecharMenuMobile()">&times;</button>
+  </div>
+  <div class="menu-mobile-links">
+    <a href="#produtos">Camisas</a>
+    <a href="#copos">Acessorios</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contato">Contato</a>
+  </div>
+</aside>
+
+<!-- ============================================================
+     SEÇÃO 1: HERO
+     ============================================================ -->
+<div class="fp-snap" id="fpHero">
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline;vertical-align:middle;margin-right:5px;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Template de catalogo editavel
+    </div>
+    <h1>Apresente sua <em>colecao</em></h1>
+    <p>Uma base responsiva para exibir produtos, variacoes e informacoes comerciais sem vinculo com qualquer marca.</p>
+    <a href="#produtos" class="btn-contato">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Ver catalogo
+    </a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-carousel" id="heroCarousel">
+      <div class="hero-slide ativo"
+           data-desktop="imagens/camiseta-clara.webp"
+           data-mobile="imagens/camiseta-clara.webp"
+           style="background-color:#f2f2f0; background-size:contain; background-position:right center; background-repeat:no-repeat;">
+      </div>
+      <div class="hero-slide"
+           data-desktop="imagens/camiseta-grafite.webp"
+           data-mobile="imagens/camiseta-grafite.webp"
+           style="background-color:#dededb; background-size:contain; background-position:right center; background-repeat:no-repeat;">
+      </div>
+      <div class="hero-carousel-dots" id="heroDots">
+        <button class="hero-dot ativo" type="button" aria-label="Mostrar banner 1" onclick="irSlideHero(0)"></button>
+        <button class="hero-dot" type="button" aria-label="Mostrar banner 2" onclick="irSlideHero(1)"></button>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /fp-snap fpHero -->
+
+<!-- ============================================================
+     SEÇÃO 2: PRODUTOS (com scroll interno — conteúdo longo)
+     ============================================================ -->
+<div class="fp-snap fp-scroll" id="fpProdutos">
+
+<!-- ============================================================
+     PRODUTOS — renderizados via JS
+     ============================================================ -->
+<section class="section-produtos" id="produtos">
+  <h2>Nossas Camisas</h2>
+  <p class="section-sub">Escolha um modelo e experimente o fluxo demonstrativo do catalogo.</p>
+  <div class="produtos-grid" id="produtosGrid"></div>
+</section>
+
+<!-- ============================================================
+     COPOS
+     ============================================================ -->
+<section class="section-copos" id="copos">
+  <h2>Acessorios</h2>
+  <p class="section-sub">Uma area opcional para produtos complementares.</p>
+  <div class="produtos-grid" id="coposGrid"></div>
+</section>
+
+</div><!-- /fp-snap fpProdutos -->
+
+<!-- ============================================================
+     SEÇÃO 4: URGÊNCIA + DIFERENCIAIS
+     ============================================================ -->
+<div class="fp-snap fp-scroll" id="fpDiferenciais">
+<section class="section-urgencia">
+  <div class="urgencia-item">
+    <div class="urgencia-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--amarelo)"><path d="M13.5 1.5C13.5 1.5 13 7 10 10c-2 2-4.5 2.5-4.5 2.5s1 1.5 3 1.5c-1 1.5-3 3-3 3s2.5.5 4.5-1c0 2-1 4-1 4s3-1 4-4c1 1.5 1 3 1 3s2-2 1.5-5c1 .5 2 1.5 2 1.5s0-3-2-5c1 0 2.5.5 2.5.5S18.5 1.5 13.5 1.5z"/></svg>
+    </div>
+    <div class="urgencia-texto">Catalogo editavel<span>Substitua produtos, textos e imagens</span></div>
+  </div>
+  <div class="urgencia-sep"></div>
+  <div class="urgencia-item">
+    <div>
+      <div class="urgencia-texto" style="margin-bottom:6px;">Estoque configuravel<span>Defina a disponibilidade de cada item</span></div>
+      <div class="barra-estoque-wrap"><div class="barra-estoque"></div></div>
+    </div>
+  </div>
+  <div class="urgencia-sep"></div>
+  <div class="urgencia-item">
+    <div class="urgencia-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--amarelo)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+    </div>
+    <div class="urgencia-texto">Entrega a definir<span>Inclua aqui as regras da operacao</span></div>
+  </div>
+</section>
+
+<section class="section-feats" id="sobre">
+  <h2>Por que usar este template?</h2>
+  <div class="feats-grid" id="featsGrid">
+    <div class="feat-card">
+      <div class="feat-icon"><i data-lucide="shield-check"></i></div>
+      <h3>Catalogo responsivo</h3>
+      <p>Produtos, variacoes e informacoes organizados para telas grandes e pequenas.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><i data-lucide="truck"></i></div>
+      <h3>Fluxo demonstrativo</h3>
+      <p>Selecao de tamanho, lista de itens e contato ficam prontos para personalizar.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><i data-lucide="message-circle"></i></div>
+      <h3>Conteudo neutro</h3>
+      <p>Nenhuma marca, contato, endereco ou identidade comercial esta incluida.</p>
+    </div>
+  </div>
+  <div class="feats-dots" id="featsDots"></div>
+</section>
+</div><!-- /fp-snap fpDiferenciais -->
+
+<!-- ============================================================
+     SEÇÃO 5: CONFIANÇA
+     ============================================================ -->
+<div class="fp-snap" id="fpConfianca">
+<section class="section-confianca">
+  <h2>Estrutura pronta para personalizar</h2>
+  <div class="confianca-carousel-wrap">
+    <div class="confianca-grid" id="confiancaGrid">
+      <div class="confianca-card">
+        <div class="feat-icon"><i data-lucide="shield-check"></i></div>
+        <h4>Pagamento</h4>
+        <p>Defina as formas aceitas de acordo com a operacao real.</p>
+      </div>
+      <div class="confianca-card">
+        <div class="feat-icon"><i data-lucide="headphones"></i></div>
+        <h4>Atendimento</h4>
+        <p>Configure o canal de contato autorizado antes de publicar.</p>
+      </div>
+      <div class="confianca-card">
+        <div class="feat-icon"><i data-lucide="truck"></i></div>
+        <h4>Entrega</h4>
+        <p>Informe prazos, regioes atendidas e regras de envio.</p>
+      </div>
+      <div class="confianca-card">
+        <div class="feat-icon"><i data-lucide="repeat-2"></i></div>
+        <h4>Trocas</h4>
+        <p>Substitua este texto pela politica aplicavel ao negocio.</p>
+      </div>
+    </div>
+    <div class="confianca-carousel-dots" id="confiancaDots">
+      <button class="confianca-dot ativo" type="button" aria-label="Mostrar segurança 1" onclick="irSlideConfianca(0)"></button>
+      <button class="confianca-dot" type="button" aria-label="Mostrar segurança 2" onclick="irSlideConfianca(1)"></button>
+      <button class="confianca-dot" type="button" aria-label="Mostrar segurança 3" onclick="irSlideConfianca(2)"></button>
+      <button class="confianca-dot" type="button" aria-label="Mostrar segurança 4" onclick="irSlideConfianca(3)"></button>
+    </div>
+  </div>
+</section>
+</div><!-- /fp-snap fpConfianca -->
+
+<!-- ============================================================
+     SEÇÃO 6: CTA
+     ============================================================ -->
+<div class="fp-snap" id="fpCta">
+<section class="section-cta" id="contato">
+  <h2>Pronto para montar seu catalogo?</h2>
+  <p>Troque os dados demonstrativos pelas informacoes autorizadas da sua operacao.</p>
+  <a href="#produtos"
+     class="btn-contato"  style="font-size:1.2rem; padding:18px 36px;">
+    Voltar aos produtos
+  </a>
+</section>
+</div><!-- /fp-snap fpCta -->
+
+<!-- ============================================================
+     SEÇÃO 7: FAQ + FOOTER (scroll interno)
+     ============================================================ -->
+<div class="fp-snap fp-scroll" id="fpFaq">
+<section class="section-faq" id="faq">
+  <h2>Perguntas Frequentes</h2>
+  <div class="faq-lista">
+    <div class="faq-item">
+      <button class="faq-pergunta" type="button" onclick="toggleFaq(this)">
+        <span>Qual o prazo de entrega?</span>
+        <i class="faq-icone">+</i>
+      </button>
+      <div class="faq-resposta">
+        <p>O prazo nao esta definido neste template. Informe a regra real antes de publicar.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-pergunta" type="button" onclick="toggleFaq(this)">
+        <span>Como escolho o tamanho certo?</span>
+        <i class="faq-icone">+</i>
+      </button>
+      <div class="faq-resposta">
+        <p>Os tamanhos exibidos sao demonstrativos e podem ser alterados no arquivo do catalogo.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-pergunta" type="button" onclick="toggleFaq(this)">
+        <span>Quais são as formas de pagamento?</span>
+        <i class="faq-icone">+</i>
+      </button>
+      <div class="faq-resposta">
+        <p>As formas de pagamento devem ser substituidas pelas opcoes realmente oferecidas.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-pergunta" type="button" onclick="toggleFaq(this)">
+        <span>Posso trocar se o tamanho não servir?</span>
+        <i class="faq-icone">+</i>
+      </button>
+      <div class="faq-resposta">
+        <p>Inclua aqui a politica de troca revisada para o negocio que utilizar o template.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-pergunta" type="button" onclick="toggleFaq(this)">
+        <span>Como configurar o canal de contato?</span>
+        <i class="faq-icone">+</i>
+      </button>
+      <div class="faq-resposta">
+        <p>Defina o canal autorizado no arquivo do catalogo e ajuste o comportamento do botao no script.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Catalogo de Camisas</div>
+  <p>Template demonstrativo sem vinculo comercial.</p>
+  <p>Dados de contato e operacao a definir.</p>
+</footer>
+</div><!-- /fp-snap fpFaq -->
+
+<!-- ============================================================
+     LIGHTBOX MODAL — AMPLIAÇÃO DE FOTOS
+     ============================================================ -->
+<div class="lightbox-overlay" id="lightboxOverlay" onclick="fecharLightbox(event)">
+  <button class="lightbox-fechar" type="button" aria-label="Fechar galeria" onclick="fecharLightbox()">&times;</button>
+  <button class="lightbox-nav lightbox-prev" type="button" aria-label="Foto anterior" onclick="navLightbox(-1, event)">&#8249;</button>
+  <div class="lightbox-inner">
+    <img class="lightbox-img" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
+  </div>
+  <button class="lightbox-nav lightbox-next" type="button" aria-label="Próxima foto" onclick="navLightbox(1, event)">&#8250;</button>
+  <div class="lightbox-info" id="lightboxInfo"></div>
+</div>
+
+<!-- ============================================================
+     BARRA FLUTUANTE — PEDIDO MÚLTIPLO
+     ============================================================ -->
+<div class="barra-pedido" id="barraPedido">
+  <div class="barra-pedido-topo" onclick="toggleBarra()">
+    <div class="barra-pedido-titulo">
+      🛍️ Minha lista
+      <div class="barra-contador" id="barraContador">0</div>
+    </div>
+    <span class="barra-seta">▲</span>
+  </div>
+
+  <div class="barra-itens" id="barraItens">
+    <!-- itens inseridos via JS -->
+  </div>
+
+  <div class="cupom-area">
+    <div class="cupom-form">
+      <input class="cupom-input" id="cupomInput" type="text" placeholder="Cupom" autocomplete="off" aria-label="Código do cupom">
+      <button class="btn-aplicar-cupom" id="cupomAplicarBtn" type="button">Aplicar</button>
+    </div>
+    <div class="cupom-feedback" id="cupomFeedback" aria-live="polite"></div>
+  </div>
+
+  <div class="barra-footer">
+    <button class="btn-finalizar-lista" type="button" onclick="finalizarLista()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.3l8 5 8-5V7H4zm16 10V9.7l-7.47 4.67a1 1 0 0 1-1.06 0L4 9.7V17h16z"/>
+      </svg>
+      Solicitar informacoes
+    </button>
+    <button class="btn-limpar-lista" type="button" onclick="limparLista()">Limpar</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script src="js/catalogo.js?v=template" defer></script>
+<script src="js/script.js?v=template" defer></script>
+</body>
+</html>

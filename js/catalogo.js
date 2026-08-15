@@ -1,0 +1,98 @@
+/* Dados demonstrativos do catalogo. */
+const CONTACT_URL = '';
+const CONTACT_DISABLED_MESSAGE = 'Canal de contato nao configurado neste template.';
+
+const produtos = [
+  {
+    id: 1,
+    nome: 'Camiseta Esportiva Clara',
+    desc: 'Modelo neutro para substituir pelas informacoes reais do produto.',
+    precoOriginal: 0,
+    preco: 0,
+    estoqueBaixo: false,
+    bg: '#f2f2f0',
+    capa: 'imagens/camiseta-clara.webp',
+    img: 'imagens/camiseta-clara.webp',
+    imgVerso: '',
+    fotosExtras: [],
+    label: 'Modelo',
+    sublabel: 'Claro',
+    tamanhos: ['P', 'M', 'G', 'GG'],
+  },
+  {
+    id: 2,
+    nome: 'Camiseta Esportiva Grafite',
+    desc: 'Versao generica para demonstrar uma segunda opcao do catalogo.',
+    precoOriginal: 0,
+    preco: 0,
+    estoqueBaixo: false,
+    bg: '#dededb',
+    capa: 'imagens/camiseta-grafite.webp',
+    img: 'imagens/camiseta-grafite.webp',
+    imgVerso: '',
+    fotosExtras: [],
+    label: 'Modelo',
+    sublabel: 'Grafite',
+    tamanhos: ['P', 'M', 'G', 'GG'],
+  },
+  {
+    id: 3,
+    nome: 'Camiseta Casual Clara',
+    desc: 'Produto demonstrativo sem marca, escudo, nome ou numeracao.',
+    precoOriginal: 0,
+    preco: 0,
+    estoqueBaixo: false,
+    bg: '#f2f2f0',
+    capa: 'imagens/camiseta-clara.webp',
+    img: 'imagens/camiseta-clara.webp',
+    imgVerso: '',
+    fotosExtras: [],
+    label: 'Modelo',
+    sublabel: 'Casual',
+    tamanhos: ['P', 'M', 'G', 'GG'],
+  },
+  {
+    id: 4,
+    nome: 'Camiseta Casual Grafite',
+    desc: 'Exemplo neutro pronto para receber foto, descricao e preco reais.',
+    precoOriginal: 0,
+    preco: 0,
+    estoqueBaixo: false,
+    bg: '#dededb',
+    capa: 'imagens/camiseta-grafite.webp',
+    img: 'imagens/camiseta-grafite.webp',
+    imgVerso: '',
+    fotosExtras: [],
+    label: 'Modelo',
+    sublabel: 'Casual',
+    tamanhos: ['P', 'M', 'G', 'GG'],
+  },
+];
+
+const copos = [
+  {
+    id: 101,
+    nome: 'Copo Termico Neutro',
+    desc: 'Acessorio demonstrativo sem personalizacao ou marca.',
+    precoOriginal: 0,
+    preco: 0,
+    estoqueBaixo: false,
+    bg: '#ececea',
+    img: 'imagens/copo-neutro.webp',
+    imgVerso: '',
+    fotosExtras: [],
+    label: 'Acessorio',
+    sublabel: 'Neutro',
+    cores: ['Claro', 'Grafite'],
+  },
+];
+
+const cupons = [
+  {
+    codigo: 'EXEMPLO',
+    descricao: 'Cupom demonstrativo desativado',
+    tipo: 'campanha',
+    valor: 0,
+    ativo: false,
+  },
+];
